@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shahad Hazzazi</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* VOICE: a builder who mixes code and design; calm, dark, a little playful.
+   IDEA: the page is a scan report from her own Cyber Inspector: you scanned Shahad, here is the output.
+   PICTURE: a code grid in mauve with a rose scan line, resolving into a terminal-style result.
+   COLOUR and TYPE: aubergine night ground, mauve lead, dusty rose accent; Syne for headings, Inter for text, JetBrains Mono only for terminal output.
+   LAYOUT: one dark palette in every theme, faint dot grid behind the hero, mobile first. */
+:root{color-scheme:dark;--bg:#16101e;--surf:#211a2d;--surf2:#2a2139;--ink:#f3eef8;--soft:#b6aac8;--mauve:#a983db;--rose:#e98bad;--line:#3a2e4b}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Syne,Inter,sans-serif;line-height:1.06;text-wrap:balance;margin:0}
+h2{font-size:clamp(28px,4.2vw,42px);font-weight:700;margin-bottom:24px}
+a{color:inherit}
+.band{padding:clamp(40px,5.5vw,80px) max(5vw,18px)}
+.wrap{max-width:1140px;margin:0 auto}
+.mono{font-family:"JetBrains Mono",ui-monospace,monospace}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+nav{position:sticky;top:0;z-index:5;background:rgba(22,16,30,.86);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:18px;padding:12px max(5vw,18px);flex-wrap:wrap}
+nav b{font-family:Syne,sans-serif;font-weight:700;font-size:16px;margin-inline-end:auto}
+nav b i{font-style:normal;color:var(--rose)}
+nav a{text-decoration:none;font-size:14px;color:var(--soft);padding:8px 2px}
+nav a:hover,nav a:focus-visible{color:var(--ink);text-decoration:underline;text-decoration-color:var(--rose);text-underline-offset:5px}
+@media(max-width:640px){nav .links{display:flex;gap:16px;overflow-x:auto;width:100%}nav a{flex:none}}
+</style>
+<nav><div class="wrap"><b>shahad<i>.</i></b><div class="links"><a href="#about">About</a><a href="#projects">Projects</a><a href="#activities">Activities</a><a href="#skills">Skills</a><a href="#certificates">Certificates</a><a href="#contact">Contact</a></div></div></nav>
+
+<style>
+.hero{position:relative;background:radial-gradient(circle at 78% 30%,rgba(169,131,219,.22),transparent 55%),radial-gradient(circle,rgba(255,255,255,.07) 1px,transparent 1.2px) 0 0/22px 22px;padding-bottom:clamp(64px,8vw,110px)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(28px,5vw,64px);align-items:center}
+.hi{color:var(--mauve);font-size:15px;margin:0 0 14px}
+.hero h1{font-size:clamp(44px,7.4vw,84px);font-weight:800;letter-spacing:-.015em}
+.hero p.role{font-size:clamp(17px,2vw,20px);margin:20px 0 6px;color:var(--ink);max-width:34ch}
+.hero p.place{margin:0 0 28px;color:var(--soft);font-size:15px}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border-radius:12px;font-weight:600;text-decoration:none;font-size:15px}
+.btn.main{background:var(--rose);color:#1d1226}
+.btn.ghost{border:1.5px solid var(--line);color:var(--ink);background:var(--surf)}
+.btn:focus-visible{outline:3px solid var(--mauve);outline-offset:3px}
+.scan{position:relative;aspect-ratio:1;max-width:400px;width:100%;justify-self:center}
+.scan svg{width:100%;height:100%;display:block;filter:drop-shadow(0 24px 50px rgba(169,131,219,.25))}
+.beam{position:absolute;left:5%;right:5%;height:3px;background:var(--rose);box-shadow:0 0 20px 5px rgba(233,139,173,.5);top:7%;animation:beam 2.6s ease-in-out 2 alternate forwards;border-radius:2px}
+@keyframes beam{to{top:91%}}
+.term{position:absolute;left:50%;bottom:-40px;transform:translateX(-50%);width:min(94%,350px);background:#0f0a15;border:1px solid var(--line);border-radius:14px;padding:12px 16px 14px;box-shadow:0 22px 50px rgba(0,0,0,.5);font-size:13px;line-height:1.75;opacity:0;animation:show .5s ease 5.2s forwards}
+.term .dots{display:flex;gap:6px;margin-bottom:8px}.term .dots i{width:9px;height:9px;border-radius:50%;background:var(--line)}
+.term p{margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.term .cmd{color:var(--mauve)}.term .k{color:var(--soft)}.term .v{color:var(--ink)}.term .ok{color:var(--rose)}
+@keyframes show{from{opacity:0;transform:translate(-50%,10px)}to{opacity:1;transform:translate(-50%,0)}}
+@media (prefers-reduced-motion:reduce){.term{opacity:1}.beam{display:none}}
+@media(max-width:780px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.scan{max-width:320px;margin:8px auto 30px}}
+</style>
+<header class="band hero" id="top"><div class="wrap">
+  <div>
+    <p class="hi mono">Hello, I'm</p>
+    <h1>Shahad Hazzazi</h1>
+    <p class="role">Computer Science student at King Abdulaziz University who builds software and cares how it feels to use.</p>
+    <p class="place">Jeddah, Saudi Arabia · Open to co-op training and internships</p>
+    <div class="cta"><a class="btn main" href="#projects">See my projects</a><a class="btn ghost" href="https://github.com/Kimi62s">GitHub</a><a class="btn ghost" href="#contact">Contact me</a></div>
+  </div>
+  <div class="scan" aria-label="A code being scanned, ending with a result for Shahad Hazzazi">
+    <svg id="code" viewBox="0 0 29 29" shape-rendering="crispEdges" aria-hidden="true"></svg>
+    <div class="beam"></div>
+    <div class="term mono" role="status">
+      <div class="dots"><i></i><i></i><i></i></div>
+      <p class="cmd">$ inspect shahad-hazzazi</p>
+      <p><span class="k">focus:</span> <span class="v">software engineering</span></p>
+      <p><span class="k">also_into:</span> <span class="v">AI, UX/UI, product</span></p>
+      <p><span class="k">medals:</span> <span class="v">1 silver (Kanz AI)</span></p>
+      <p><span class="k">verdict:</span> <span class="ok">worth a closer look</span></p>
+    </div>
+  </div>
+</div></header>
+
+<style>
+.ways{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:18px}
+.ways article{background:var(--surf);border:1px solid var(--line);border-radius:18px;padding:22px}
+.ways svg{width:34px;height:34px;margin-bottom:14px;stroke:var(--rose);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.ways h3{font-size:19px;margin-bottom:8px}
+.ways p{margin:0;color:var(--soft);font-size:15px}
+.lead{font-size:clamp(18px,2.1vw,21px);max-width:62ch;margin:0 0 30px;line-height:1.55}
+</style>
+<section class="band" id="about"><div class="wrap">
+  <h2>How I work</h2>
+  <p class="lead">I learn by building. Give me a real problem and I'll want to understand who has it, sketch how the solution should look, and then make it work, from the interface to the API behind it.</p>
+  <div class="ways">
+    <article><svg viewBox="0 0 24 24"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.4-.6-.6-2.4z"/></svg><h3>Hands-on builder</h3><p>Cyber Inspector AI didn't stop at an idea: I worked on the interface, the features, the API integration and putting the site live.</p></article>
+    <article><svg viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></svg><h3>Problem-first ideas</h3><p>My ideas start with a real need: online fraud, traffic congestion, or everyday student problems, and how to solve them differently.</p></article>
+    <article><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.2"/></svg><h3>Big-picture thinking</h3><p>I ask what the product solves, who uses it, how it feels to use, how the system works and where it can grow next.</p></article>
+    <article><svg viewBox="0 0 24 24"><rect x="3" y="3" width="8" height="8" rx="2"/><circle cx="17" cy="7" r="4"/><path d="M3 21l4-7 4 7zM14 14h7v7h-7z"/></svg><h3>Code meets design</h3><p>I enjoy combining technology, design and planning, which is why UX/UI and product work interest me as much as engineering.</p></article>
+  </div>
+</div></section>
+
+<style>
+.feat{background:linear-gradient(135deg,var(--surf2),var(--surf));border:1px solid var(--line);border-radius:24px;padding:clamp(22px,4vw,44px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(22px,4vw,48px)}
+.medal{display:inline-flex;align-items:center;gap:8px;background:rgba(233,139,173,.14);color:var(--rose);border:1px solid rgba(233,139,173,.4);font-weight:600;font-size:14px;border-radius:999px;padding:5px 14px;margin-bottom:14px}
+.feat h3{font-size:clamp(24px,3.2vw,34px);margin-bottom:12px}
+.feat p{margin:0 0 14px;color:var(--soft)}
+.tags{display:flex;flex-wrap:wrap;gap:8px;padding:0;margin:0;list-style:none}
+.tags li{font:500 12.5px "JetBrains Mono",monospace;color:var(--mauve);background:rgba(169,131,219,.1);border:1px solid rgba(169,131,219,.3);border-radius:8px;padding:4px 10px}
+.flow{list-style:none;margin:0;padding:0;counter-reset:s}
+.flow li{position:relative;padding:0 0 22px 52px}
+.flow li::before{counter-increment:s;content:counter(s);position:absolute;left:0;top:0;width:34px;height:34px;border-radius:10px;background:var(--mauve);color:#1d1226;display:grid;place-items:center;font:600 14px "JetBrains Mono",monospace}
+.flow li:not(:last-child)::after{content:"";position:absolute;left:16px;top:38px;bottom:4px;width:2px;background:var(--line)}
+.flow b{display:block}
+.flow span{color:var(--soft);font-size:15px}
+.more{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px;margin-top:18px}
+.more article{background:var(--surf);border:1px solid var(--line);border-radius:18px;padding:24px}
+.more h3{font-size:20px;margin-bottom:4px}
+.more .sub{color:var(--rose);font-size:14px;margin:0 0 10px}
+.more p{margin:0 0 14px;color:var(--soft)}
+@media(max-width:780px){.feat{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="projects" style="padding-top:0"><div class="wrap">
+  <h2>Projects</h2>
+  <article class="feat">
+    <div>
+      <span class="medal">Silver medal · Kanz AI Hackathon 2026</span>
+      <h3>Cyber Inspector AI</h3>
+      <p>A bilingual (Arabic and English) web platform that scans suspicious links and QR codes, shows a clear risk score, explains the threat indicators in plain language, and points people to official Saudi cybersecurity reporting channels.</p>
+      <p>Selected as an AI Showcase featured project at the Kanz AI Training Hackathon, run with LAU ACE and the Skills and Training Deputyship of the Ministry of Human Resources.</p>
+      <ul class="tags"><li>React</li><li>TypeScript</li><li>Node.js</li><li>VirusTotal API</li></ul>
+    </div>
+    <ol class="flow" aria-label="How Cyber Inspector AI works">
+      <li><b>Paste a link or scan a QR code</b><span>The user submits anything that looks suspicious.</span></li>
+      <li><b>Check it against VirusTotal</b><span>The platform queries the VirusTotal API for known threats.</span></li>
+      <li><b>Show a clear risk score</b><span>Results become one score with the reasons behind it.</span></li>
+      <li><b>Report it the right way</b><span>Users are directed to official Saudi reporting channels.</span></li>
+    </ol>
+  </article>
+  <div class="more">
+    <article><h3>DARB</h3><p class="sub">GreenTech Competition, TechHub · Apr 2026</p><p>An AI idea for smarter traffic management. Our team took it from concept to a prototype that detects vehicles with YOLO, during the TechHub competition at the Faculty of Computing and IT, KAU.</p><ul class="tags"><li>YOLO</li><li>Computer vision</li><li>Vehicle detection</li></ul></article>
+    <article><h3>Patient Registration &amp; Triage</h3><p class="sub">Data Structures course project</p><p>A Java system that registers patients, manages their records and orders cases by priority so urgent ones are handled first.</p><ul class="tags"><li>Java</li><li>NetBeans</li><li>Data structures</li></ul></article>
+  </div>
+</div></section>
+
+<style>
+.acts{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:0 28px}
+.acts li{padding:18px 0;border-top:2px solid var(--mauve)}
+.acts b{display:block;font-size:17px}
+.acts span{color:var(--soft)}
+</style>
+<section class="band" id="activities" style="padding-top:0"><div class="wrap">
+  <h2>Leadership and volunteering</h2>
+  <ul class="acts">
+    <li><b>Administrative member, Design department</b><span>Tuwaiq Volunteer Team</span></li>
+    <li><b>Member, Programs department</b><span>Robotics Club</span></li>
+    <li><b>Member, Operations department</b><span>AI Club</span></li>
+    <li><b>Community member</b><span>Data Science Club</span></li>
+  </ul>
+</div></section>
+
+<style>
+.skills{background:var(--surf);border-block:1px solid var(--line)}
+.sk{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:26px}
+.sk h3{font-size:16px;color:var(--rose);margin-bottom:12px}
+.sk ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.sk li{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:5px 11px;font-size:14px}
+</style>
+<section class="band skills" id="skills"><div class="wrap">
+  <h2>Skills</h2>
+  <div class="sk">
+    <div><h3>Programming</h3><ul><li>Python</li><li>Java</li><li>C#</li><li>TypeScript</li><li>JavaScript</li></ul></div>
+    <div><h3>Web development</h3><ul><li>React</li><li>Node.js</li><li>HTML</li><li>CSS</li><li>REST APIs</li></ul></div>
+    <div><h3>AI and computer vision</h3><ul><li>YOLO</li><li>Google Colab</li></ul></div>
+    <div><h3>Design and tools</h3><ul><li>Canva</li><li>Git and GitHub</li><li>Replit</li><li>NetBeans</li></ul></div>
+    <div><h3>Languages</h3><ul><li>Arabic, native</li><li>English, advanced</li></ul></div>
+  </div>
+</div></section>
+
+<style>
+.certs{list-style:none;margin:0;padding:0}
+.certs li{display:grid;grid-template-columns:110px minmax(0,1fr);gap:16px;padding:16px 0;border-bottom:1px solid var(--line)}
+.certs time{color:var(--mauve);font:14px "JetBrains Mono",monospace;white-space:nowrap;padding-top:2px}
+.certs b{display:block}
+.certs span{color:var(--soft);font-size:15px}
+@media(max-width:520px){.certs li{grid-template-columns:minmax(0,1fr);gap:2px}}
+</style>
+<section class="band" id="certificates"><div class="wrap">
+  <h2>Certificates and training</h2>
+  <ol class="certs">
+    <li><time>Nov 2026</time><div><b>Beyond the Screen: Where Art Meets UX/UI</b><span>Google Developer Groups on Campus, King Abdulaziz University</span></div></li>
+    <li><time>Aug 2026</time><div><b>Quantum Computing Bootcamp, preparatory stage</b><span>Academy 32 and QPrep</span></div></li>
+    <li><time>Jul 2026</time><div><b>Cloud Computing Bootcamp</b><span>Google Developer Group, King Abdulaziz University</span></div></li>
+    <li><time>Jul 2026</time><div><b>AI Training Hackathon</b><span>Kanz AI with LAU ACE</span></div></li>
+    <li><time>May 2026</time><div><b>From Zero to Cloud Workshop, hands-on cloud deployment</b><span>Oracle Club</span></div></li>
+  </ol>
+</div></section>
+
+<style>
+.contact{background:radial-gradient(circle at 15% 0%,rgba(233,139,173,.18),transparent 60%),var(--surf2);border-top:1px solid var(--line)}
+.contact p{margin:0 0 20px;max-width:56ch;color:var(--soft)}
+.mail{font:500 clamp(15px,2.4vw,21px) "JetBrains Mono",monospace;color:var(--ink)!important;margin:0 0 20px;overflow-wrap:anywhere}
+.cl{display:flex;flex-wrap:wrap;gap:12px}
+.cl a,.cl button{display:inline-flex;align-items:center;min-height:46px;padding:0 18px;border-radius:12px;background:var(--bg);color:var(--ink);border:1.5px solid var(--line);text-decoration:none;font:600 15px Inter,sans-serif;cursor:pointer}
+.cl .main{background:var(--rose);color:#1d1226;border-color:var(--rose)}
+.cl a:focus-visible,.cl button:focus-visible{outline:3px solid var(--mauve);outline-offset:3px}
+footer{padding:22px max(5vw,18px);font-size:13px;color:var(--soft);text-align:center}
+</style>
+<section class="band contact" id="contact"><div class="wrap">
+  <h2>Let's build something</h2>
+  <p>I'm looking for a co-op training or internship opportunity in software engineering, and I'm happy to explore AI, UX/UI or product roles too. The quickest way to reach me is by email or LinkedIn, and you can follow what I share on X.</p>
+  <p class="mail">shazzazi0008@stu.kau.edu.sa</p>
+  <div class="cl">
+    <button type="button" class="main" id="copy">Copy email</button>
+    <a href="mailto:shazzazi0008@stu.kau.edu.sa">Send an email</a>
+    <a href="https://www.linkedin.com/in/shahad-hazazzi-3566803a7/">LinkedIn</a>
+    <a href="https://github.com/Kimi62s">GitHub</a>
+    <a href="https://x.com/sha54had">X (Twitter)</a>
+  </div>
+</div></section>
+<footer>Shahad Mansour Hazzazi · Jeddah, Saudi Arabia</footer>
+
+<script>
+{
+  const s=document.getElementById('code');
+  let seed=20041207;const r=()=>(seed=(seed*1103515245+12345)%2147483648)/2147483648;
+  const finder=(x,y)=>`<rect x="${x}" y="${y}" width="7" height="7" rx=".8" fill="#e98bad"/><rect x="${x+1}" y="${y+1}" width="5" height="5" rx=".5" fill="#211a2d"/><rect x="${x+2}" y="${y+2}" width="3" height="3" rx=".4" fill="#e98bad"/>`;
+  const inF=(x,y)=>(x<8&&y<8)||(x>20&&y<8)||(x<8&&y>20);
+  let m='';
+  for(let y=1;y<28;y++)for(let x=1;x<28;x++){if(!inF(x,y)&&r()>.52)m+=`<rect x="${x+.08}" y="${y+.08}" width=".84" height=".84" rx=".2" fill="${r()>.85?'#e98bad':'#a983db'}"/>`}
+  s.innerHTML=`<rect width="29" height="29" rx="2" fill="#211a2d" stroke="#3a2e4b" stroke-width=".15"/>`+m+finder(1,1)+finder(21,1)+finder(1,21);
+  const b=document.getElementById('copy');
+  b.addEventListener('click',async()=>{try{await navigator.clipboard.writeText('shazzazi0008@stu.kau.edu.sa');b.textContent='Email copied'}catch(e){b.textContent='Copy failed, select the address above'}});
+}
+</script>
+</body>
+</html>
